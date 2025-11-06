@@ -12,19 +12,12 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private Target _target;
 
     private IObjectPool<Enemy> _enemiesPool;
-    private Coroutine _spawnCoroutine;
 
     private void Awake()
         => _enemiesPool = new ObjectPool<Enemy>(OnPoolCreate, OnPoolGet, OnPoolRelease, OnPoolDestroy);
 
     private void Start()
-        => _spawnCoroutine = StartCoroutine(Spawn());
-
-    private void OnEnable()
-        => _target.Destroyed += OnTargetDestroyed;
-
-    private void OnDisable()
-        => _target.Destroyed -= OnTargetDestroyed;
+        => StartCoroutine(Spawn());
 
     private Enemy OnPoolCreate()
         => Instantiate(_enemyPrefab, _container);
@@ -55,8 +48,6 @@ public class EnemySpawner : MonoBehaviour
             yield return wait;
         }
     }
-
-    private void OnTargetDestroyed() { }
 
     private void OnEnemyDestroyed(Enemy enemy)
     {
