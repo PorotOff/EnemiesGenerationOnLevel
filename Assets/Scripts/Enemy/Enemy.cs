@@ -1,34 +1,42 @@
 using System;
-using System.Collections;
 using UnityEngine;
 
+[RequireComponent(typeof(TargetCollisionChecker))]
 public class Enemy : MonoBehaviour
 {
     [SerializeField] private float _speed;
-    [SerializeField] private float _destroyingTimeSeconds = 10f;
 
-    private Vector3 _movementDirection;
+    private TargetCollisionChecker _targetCollisionChecker;
+    private Transform _target;
 
     public event Action<Enemy> Destroyed;
 
-    public void Initialize(Vector3 movementDirection)
-        => _movementDirection = movementDirection;
+    private void Awake()
+        => _targetCollisionChecker = GetComponent<TargetCollisionChecker>();
 
     private void OnEnable()
-        => StartCoroutine(DestroyDelayed());
+        => _targetCollisionChecker.Collided += OnTargetCollided;
+
+    private void OnDisable()
+        => _targetCollisionChecker.Collided -= OnTargetCollided;
 
     private void Update()
-        => Move();
+        => FollowTarget();
 
-    public void Move()
+    public void Initialize(Transform target)
+        => _target = target;
+
+    private void FollowTarget()
     {
-        if (_movementDirection != null)
-            transform.position += _movementDirection * _speed * Time.deltaTime;
+        if (_target != null)
+            transform.position = Vector3.MoveTowards(transform.position, _target.position, _speed * Time.deltaTime);
+        else
+            Destroyed?.Invoke(this);
     }
 
-    private IEnumerator DestroyDelayed()
+    private void OnTargetCollided(Target target)
     {
-        yield return new WaitForSecondsRealtime(_destroyingTimeSeconds);
+        target.TakeDamage();
         Destroyed?.Invoke(this);
     }
 }
