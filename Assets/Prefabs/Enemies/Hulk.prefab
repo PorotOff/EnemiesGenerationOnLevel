@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1640252965585773718}
   - component: {fileID: -7189711894319545228}
   - component: {fileID: 9176439096585127444}
+  - component: {fileID: 2680070355453633409}
   m_Layer: 0
   m_Name: Hulk
   m_TagString: Untagged
@@ -74,8 +75,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 214414724aeae2d498f9881708af3bac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _speed: 5
-  _destroyingTimeSeconds: 10
 --- !u!114 &9176439096585127444
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88,6 +87,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c36c445ab425ca43938aa87de3ff9cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &2680070355453633409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1696263833988791456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ed3f4c4486657f42bf97dd0d1c87875, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _speed: 2
+  _reachingTargetRange: 0.2
 --- !u!1 &4943676147527698444
 GameObject:
   m_ObjectHideFlags: 0
